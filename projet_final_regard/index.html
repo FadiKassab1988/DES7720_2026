@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FOCUS · Le regard</title>
+
+    <link rel="icon" href="data:,">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Bibliothèques -->
+
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js" defer></script>
+    <script>
+        // Le mode souris peut démarrer même si ml5 est indisponible.
+        function chargerMl5() {
+            return import("https://unpkg.com/ml5@1.2.1/dist/ml5.min.js");
+        }
+    </script>
+
+    <!-- JavaScript -->
+
+    <script src="js/exercice_3.js" defer></script>
+    <script src="js/main.js" defer></script>
+
+</head>
+
+<body>
+
+    <main id="experience" data-phase="intro" class="entree">
+
+        <!-- Le navigateur charge les captures, même en ouvrant directement index.html. -->
+        <div id="manchettes" hidden>
+            <img src="assets/images/01.png" data-type="titre" alt="Quoi surveiller lors des partielles fédérales">
+            <img src="assets/images/02.png" data-type="titre" alt="L’espoir de retour nourri par des millions d’exilés vénézuéliens">
+            <img src="assets/images/03.png" alt="À ne pas manquer">
+            <img src="assets/images/04.png" alt="Opinion">
+            <img src="assets/images/05.png" alt="International">
+            <img src="assets/images/06.png" data-type="titre" alt="Au Qatar, l’Iran affiche son assurance face aux menaces d’une nouvelle guerre">
+            <img src="assets/images/07.png" alt="Actualités, Société">
+            <img src="assets/images/08.png" alt="Options de partage">
+            <img src="assets/images/09.png" data-type="titre" alt="Le Québec pleure">
+            <img src="assets/images/10.png" data-type="titre" alt="Plusieurs villes d’Ukraine attaquées avant l’aube">
+            <img src="assets/images/11.png" data-type="bouton" alt="En savoir plus">
+            <img src="assets/images/12.png" data-type="bouton" alt="S’abonner">
+            <img src="assets/images/13.png" data-type="bouton" alt="Open">
+            <img src="assets/images/14.png" data-type="titre" alt="Breaking News, décision de la Cour suprême américaine">
+            <img src="assets/images/15.png" data-type="titre" alt="Manchette sur Travis Kelce et Taylor Swift">
+            <img src="assets/images/16.png" data-type="titre" alt="CNN World, enquête en Israël">
+            <img src="assets/images/17.png" alt="CNN World, Follow">
+        </div>
+
+        <section id="intro" aria-label="Accueil">
+            <h1>FOCUS</h1>
+            <div class="regles">
+                <h2>Règles du jeu</h2>
+                <p class="pilule">Fixez l’article pour marquer</p>
+                <p class="pilule">Chaque écart ajoute du bruit</p>
+            </div>
+            <div id="depart">
+                <div id="bareme">
+                    <p id="condition">Le fond vire au jaune à la lecture. Un écart déclenche la pluie.</p>
+                    <p><strong id="progression">20 s au départ, puis +20 s</strong> <span id="echelle">20 points par niveau · 100 au total</span></p>
+                </div>
+                <p id="geste-depart" role="status" hidden>Agitez la main pour commencer</p>
+                <button id="lancer" hidden>Commencer</button>
+            </div>
+        </section>
+
+        <section id="interlude" aria-labelledby="prochain-niveau" hidden>
+            <div id="rappel-niveau" hidden>
+                <h2 id="niveau-termine"></h2>
+                <p id="note-niveau" class="grande-note"></p>
+                <p id="detail-niveau"></p>
+            </div>
+            <div id="annonce" aria-live="polite" aria-atomic="true">
+                <h2 id="prochain-niveau"></h2>
+                <p id="duree-annoncee"></p>
+                <p id="valeur-point"></p>
+            </div>
+            <p id="decompte"></p>
+        </section>
+
+        <section id="resultat" aria-labelledby="fin" hidden>
+            <h2 id="fin" tabindex="-1">Partie terminée</h2>
+            <p id="note-finale" class="grande-note" aria-label="Note obtenue"></p>
+            <div id="bilan">
+                <p id="resume"></p>
+                <ol id="scores" aria-label="Détail par niveau"></ol>
+            </div>
+            <p id="invitation">Une autre partie ?</p>
+            <div class="actions">
+                <button class="pilule" id="rejouer">Rejouer</button>
+                <button class="pilule" id="quitter">Quitter</button>
+            </div>
+        </section>
+
+        <footer id="bandeau">
+            <div id="minuteur" hidden>
+                <h2>Temps restant</h2>
+                <span id="temps" role="timer">0:20:00</span>
+            </div>
+            <div id="niveau">
+                <h2 id="libelle-niveau" aria-live="polite">Niveau 1</h2>
+                <div class="points" aria-hidden="true">
+                    <img src="assets/images/niveaux.svg" alt="">
+                    <i></i><i></i><i></i><i></i>
+                </div>
+            </div>
+            <div id="commandes" hidden>
+                <h2 id="note">Note 0/100</h2>
+                <div class="actions">
+                    <button id="recommencer" aria-keyshortcuts="r">Recommencer</button>
+                    <button id="arreter" aria-keyshortcuts="Escape">Arrêter</button>
+                </div>
+            </div>
+        </footer>
+
+        <p id="etat" role="status" hidden>
+            <span></span>
+            <a href="?souris">Tester à la souris (M)</a>
+        </p>
+
+    </main>
+
+</body>
+
+</html>
