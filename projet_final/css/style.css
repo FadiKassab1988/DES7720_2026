@@ -1,0 +1,298 @@
+/* Typographie des manchettes et des questions. */
+@font-face {
+    font-family: "League Gothic";
+    src: url("../assets/LeagueGothic-Regular.ttf") format("truetype");
+    font-display: swap;
+}
+@font-face {
+    font-family: "PP Neue Montreal Mono";
+    src: local("PPNeueMontrealMono-Regular"), local("PP Neue Montreal Mono Regular");
+    font-weight: 400;
+}
+@font-face {
+    font-family: "PP Neue Montreal Mono";
+    src: local("PPNeueMontrealMono-Medium"), local("PP Neue Montreal Mono Medium");
+    font-weight: 500;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body, #experience { width: 100%; height: 100%; overflow: hidden; }
+body {
+    background: white;
+    color: black;
+    font: 400 16px/19px "PP Neue Montreal Mono", Menlo, monospace;
+    text-transform: uppercase;
+}
+
+#experience {
+    --pied: clamp(88px, 11.328125vh, 124px);
+    --espace: clamp(14px, 2.34375vh, 24px);
+    position: relative;
+    touch-action: none;
+}
+
+canvas { display: block; position: absolute; inset: 0 auto auto 0; }
+.photos-monochromes canvas { filter: grayscale(100%); }
+.en-direct canvas { cursor: none; }
+h2 { font: inherit; font-weight: 500; }
+
+button, #etat a {
+    color: inherit;
+    background: white;
+    font: inherit;
+    text-transform: inherit;
+    border: 0;
+    cursor: pointer;
+    text-underline-offset: 4px;
+}
+button:focus-visible, #etat a:focus-visible { outline: 2px solid black; outline-offset: 4px; }
+button:disabled { cursor: wait; }
+
+/* Écrans du jeu. */
+#interlude, #question, #correction, #resultat {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    text-align: center;
+}
+.pilule {
+    padding: clamp(12px, 1.953125vh, 20px) 40px;
+    border: 1px solid;
+    border-radius: 50px;
+    white-space: nowrap;
+}
+button.pilule:hover, button.pilule:focus-visible {
+    color: white;
+    border-color: black;
+    background: black;
+}
+
+#detail-niveau, #bilan, #aide-reponses {
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 400;
+    text-wrap: balance;
+}
+.actions { display: flex; justify-content: center; gap: 20px; }
+
+/* La lecture, la question et la correction partagent le même bandeau. */
+#interlude, #question, #correction, #resultat { gap: var(--espace); }
+#interlude, #question, #correction {
+    bottom: var(--pied);
+    padding: 12px 16px;
+    overflow: auto;
+    touch-action: pan-y;
+    justify-content: safe center;
+}
+#numero-question, #resume { font-weight: 500; }
+#intitule, #verdict, #fin { outline: none; }
+
+/* Même famille condensée que le logo, mêmes filets que les consignes. */
+#intitule {
+    max-width: min(11.5em, 1128px, 100%);
+    font: 400 clamp(34px, min(7.3vw, 9.6vh), 108px)/1 "League Gothic", sans-serif;
+    text-wrap: balance;
+}
+#reponses {
+    width: min(100%, 686px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: min(2vh, 20px) 20px;
+    margin-top: min(1.5vh, 16px);
+}
+#reponses button {
+    position: relative;
+    padding-inline: 42px 24px;
+    white-space: normal;
+    text-wrap: balance;
+    line-height: 1.25;
+}
+#reponses button::before {
+    content: attr(data-numero);
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    width: 21px;
+    height: 21px;
+    border: 1px solid;
+    border-radius: 50%;
+}
+#rappel-titre {
+    max-width: min(36em, 100%);
+    text-transform: none;
+    font: 400 clamp(15px, 2.2vh, 23px)/1.35 "PP Neue Montreal Mono", Menlo, monospace;
+    text-wrap: balance;
+}
+#continuer { margin-top: min(2vh, 20px); }
+.grande-note { font: 400 min(33vw, 26vh)/1 "League Gothic", sans-serif; }
+#score-final {
+    display: flex;
+    align-items: center;
+    gap: 0.12em;
+    font-size: min(27vw, 26vh);
+}
+#emoji-resultat { width: 0.88em; height: 0.88em; }
+#statistiques { margin-top: 10px; text-wrap: balance; }
+#scores:empty { display: none; }
+#scores {
+    display: flex;
+    justify-content: center;
+    gap: clamp(10px, 3vw, 48px);
+    margin-top: var(--espace);
+    list-style: none;
+}
+#scores li { display: grid; gap: 3px; }
+#scores strong { font-weight: 500; }
+#invitation { margin-top: min(4vh, 40px); font-weight: 500; }
+#etat {
+    position: absolute;
+    inset: 3% 0 auto;
+    z-index: 4;
+    padding: 0 16px;
+    font-size: 13px;
+    text-align: center;
+}
+#etat a:not([hidden]) { display: inline-block; margin-left: 8px; }
+
+@media (max-height: 700px) {
+    .pilule { padding-block: 10px; }
+}
+
+@media (max-width: 720px) {
+    body { font-size: 14px; line-height: 17px; }
+    #experience { --pied: 104px; }
+    .pilule { padding-inline: 26px; }
+    #resultat { padding-inline: 12px; }
+    #detail-niveau, #bilan, #aide-reponses { font-size: 12px; }
+    #detail-niveau { padding-inline: 14px; }
+    #scores { font-size: clamp(10px, 2.6vw, 12px); }
+    #resultat .actions { gap: 12px; }
+    #resultat .pilule { padding-inline: 18px; }
+    #etat { font-size: 11px; }
+}
+@media (max-height: 510px) {
+    #experience { --espace: 9px; --pied: 74px; }
+    body { font-size: 13px; line-height: 16px; }
+    .pilule { padding: 8px 24px; }
+    #detail-niveau, #bilan, #aide-reponses { font-size: 11px; }
+    #scores li { gap: 0; }
+    #annonce { gap: 4px; }
+    #rappel-titre { font-size: 15px; }
+    #continuer { margin-top: 0; }
+    #correction .grande-note { font-size: 19vh; }
+    #reponses { margin-top: 0; }
+    #intitule { font-size: min(8vh, 6vw); }
+    #etat { inset: 1% 0 auto; font-size: 10px; }
+    #invitation { margin-top: 6px; }
+}
+@media (max-width: 720px) and (min-height: 511px) {
+    #reponses { grid-template-columns: 1fr; width: min(100%, 340px); gap: 10px; }
+    #aide-reponses { font-size: 11px; }
+    #intitule { font-size: min(11vw, 7vh); }
+}
+@media (pointer: coarse) {
+    #aide-reponses { display: none; }
+}
+#rubriques {
+    width: min(490px, 94vw);
+    margin: auto;
+    padding: clamp(14px, 4vw, 28px);
+    border: 2px solid black;
+    max-height: 96vh;
+    touch-action: pan-y;
+}
+#rubriques::backdrop { background: rgb(255 255 255 / 88%); }
+#rubriques h2 { font: 400 clamp(40px, 11vw, 57px)/1 "League Gothic", sans-serif; }
+#rubriques h3 { font: inherit; }
+#rubriques p { margin-top: 10px; font-size: 13px; line-height: 1.45; text-transform: none; }
+#rubriques .ligne { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500; }
+#rubriques .ligne:not(:first-child) { margin-top: clamp(14px, 3vh, 26px); }
+#fermer { font: 400 32px/1 "PP Neue Montreal Mono", monospace; align-self: start; width: 32px; margin-right: -6px; }
+#localiser, #toutes { font-size: 12px; text-decoration: underline; padding: 6px 0; }
+#localiser { display: flex; gap: 6px; align-items: center; }
+#localiser:disabled { opacity: .55; }
+#ville {
+    width: 100%;
+    appearance: none;
+    border: 1px solid black;
+    border-radius: 0;
+    margin-top: 7px;
+    font: inherit;
+    padding: 12px;
+    color: black;
+    background: white;
+}
+#ville:focus { outline: 1px solid black; outline-offset: 0; }
+#rubriques #repere { font-size: 12px; }
+#repere:empty { display: none; }
+#options { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin: 7px 0 20px; }
+#options label { border-top: 1px solid; display: flex; align-items: center; padding-block: 12px; gap: 7px; cursor: pointer; font-size: clamp(11px, 3.2vw, 14px); }
+#options input { accent-color: black; width: 15px; height: 15px; }
+#rubriques .actions { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+#rubriques .actions p { font-size: 11px; margin: 0; text-wrap: pretty; }
+#valider { color: white; background: black; padding: 12px 22px; }
+#valider:disabled { opacity: .45; cursor: default; }
+@media (max-width: 425px) {
+    #rubriques .ligne { font-size: 12px; }
+    #ville { font-size: 16px; }
+    #options { column-gap: 8px; }
+    #options label { gap: 4px; }
+    #options input { flex-shrink: 0; }
+    #rubriques .actions { flex-direction: column; gap: 12px; }
+    #valider { width: 100%; }
+}
+@media (max-height: 530px) {
+    #rubriques { padding: 12px 18px; }
+    #rubriques h2 { font-size: 34px; }
+    #rubriques p { margin-top: 4px; }
+    #options { margin: 9px 0; }
+    #options label { padding-block: 6px; }
+}
+
+/* Une brève au format journal. La pluie est dessinée par-dessus sur le canvas. */
+#extrait {
+    position: absolute;
+    visibility: hidden;
+    top: calc((100% - var(--pied)) / 2);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(88vw, clamp(560px, 48vw, 740px));
+    border: 2px solid black;
+    background: white;
+    font: 400 clamp(18px, min(2.55vw, 3vh), 26px)/1.32 "Space Grotesk", sans-serif;
+    text-transform: none;
+    pointer-events: none;
+}
+:is([data-phase="lecture"], [data-phase="ejection"]) #extrait { visibility: visible; }
+.entete-extrait {
+    display: flex;
+    justify-content: space-between;
+    padding: .55em .95em;
+    border-bottom: 1px solid;
+    font: 600 clamp(11px, 1.2vw, 15px)/1.2 "Space Grotesk", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+#titre-extrait {
+    margin: .35em 0 .2em;
+    padding-inline: .42em;
+    font: 400 2.42em/1 "League Gothic", sans-serif;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+#texte-extrait { padding: 0 1em 1em; }
+@media (max-width: 600px), (max-height: 560px) {
+    #titre-extrait { font-size: 2em; padding-inline: .45em; }
+    #texte-extrait { padding: 0 .9em .9em; }
+}
